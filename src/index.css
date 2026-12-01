@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-bg-deep: #050510;
+  --color-indigo-dark: #0a0a2e;
+  --color-indigo: #1a1a4e;
+  --color-violet-glow: #6a3de8;
+  --color-blue-glow: #3d7de8;
+  --color-white-glow: #e8e0ff;
+  --color-gold: #c9a84c;
+  --color-amber: #e8a849;
+  --color-warm-white: #fff8f0;
+  --color-cream: #f5e6cc;
+
+  --ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Global ─── */
+
+::selection {
+  background: rgba(106, 61, 232, 0.4);
+  color: #fff;
+}
+
+/* Tabular numerals everywhere for stable digit widths */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ─── Smooth cursor glow (desktop) ─── */
+
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 61, 232, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Tap ripple (mobile) ─── */
+
+@keyframes tap-ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.4; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+.tap-ripple {
+  pointer-events: none;
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(106, 61, 232, 0.3), transparent 70%);
+  animation: tap-ripple 0.6s var(--ease-dramatic) forwards;
+  z-index: 9998;
+}
+
+.tap-ripple-warm {
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.42), rgba(232, 168, 73, 0.14) 55%, transparent 72%);
+}
+
+/* ─── Loading pulse ─── */
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.loading-breathe {
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+/* ─── Split text reveal helpers ─── */
+
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+.split-word {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.split-word.visible {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.7s var(--ease-dramatic), opacity 0.7s var(--ease-dramatic);
+}
+
+/* ─── Letterbox bars ─── */
+
+.letterbox-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: #000;
+  z-index: 100;
+  transition: height 1s var(--ease-dramatic);
+}
+
+.letterbox-top { top: 0; }
+.letterbox-bottom { bottom: 0; }
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* ─── Scrollbar ─── */
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+/* ─── Focus visible ─── */
+
+:focus-visible {
+  outline: 2px solid rgba(106, 61, 232, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
